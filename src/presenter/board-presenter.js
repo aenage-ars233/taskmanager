@@ -24,7 +24,7 @@ export default class BoardPresenter {
     render(new TaskEditView(), this.taskListComponent.getElement());
 
     for (let i = 0; i < this.boardTasks.length; i++) {
-      render(new TaskView(), this.taskListComponent.getElement());
+      render(new TaskView({task: this.boardTasks[i]}), this.taskListComponent.getElement());
     }
 
     render(new LoadMoreButtonView(), this.boardComponent.getElement());
