@@ -61,6 +61,9 @@ export default class BoardPresenter {
   };
 
   #sortTasks(sortType) {
+    // 2. Этот исходный массив задач необходим,
+    // потому что для сортировки мы будем мутировать
+    // массив в свойстве _boardTasks
     switch (sortType) {
       case SortType.DATE_UP:
         this.#boardTasks.sort(sortTaskUp);
@@ -69,24 +72,27 @@ export default class BoardPresenter {
         this.#boardTasks.sort(sortTaskDown);
         break;
       default:
+        // 3. А когда пользователь захочет "вернуть всё, как было",
+        // мы просто запишем в _boardTasks исходный массив
         this.#boardTasks = [...this.#sourcedBoardTasks];
     }
+
+    this.#currentSortType = sortType;
   }
 
   #handleSortTypeChange = (sortType) => {
-    // - Сортируем задачи
     if (this.#currentSortType === sortType) {
-      return null;
+      return;
     }
 
     this.#sortTasks(sortType);
-    // - Очищаем список
-    // - Рендерим список заново
+    this.#clearTaskList();
+    this.#renderTaskList();
   };
 
   #renderSort() {
     this.#sortComponent = new SortView({
-      onSortTypeChange: this.#handleSortTypeChange,
+      onSortTypeChange: this.#handleSortTypeChange
     });
 
     render(this.#sortComponent, this.#boardComponent.element, RenderPosition.AFTERBEGIN);
@@ -96,7 +102,7 @@ export default class BoardPresenter {
     const taskPresenter = new TaskPresenter({
       taskListContainer: this.#taskListComponent.element,
       onDataChange: this.#handleTaskChange,
-      onModeChange: this.#handleModeChange,
+      onModeChange: this.#handleModeChange
     });
     taskPresenter.init(task);
     this.#taskPresenters.set(task.id, taskPresenter);
