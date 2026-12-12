@@ -24,7 +24,7 @@ export default class FilterPresenter {
 
     return Object.values(FilterType).map((type) => ({
       type,
-      count: filter[type](tasks).length,
+      count: filter[type](tasks).length
     }));
   }
 

@@ -36,17 +36,17 @@ export default class TaskPresenter {
       task: this.#task,
       onEditClick: this.#handleEditClick,
       onFavoriteClick: this.#handleFavoriteClick,
-      onArchiveClick: this.#handleArchiveClick,
+      onArchiveClick: this.#handleArchiveClick
     });
     this.#taskEditComponent = new TaskEditView({
       task: this.#task,
       onFormSubmit: this.#handleFormSubmit,
-      onDeleteClick: this.#handleDeleteClick,
+      onDeleteClick: this.#handleDeleteClick
     });
 
     if (prevTaskComponent === null || prevTaskEditComponent === null) {
       render(this.#taskComponent, this.#taskListContainer);
-      return null;
+      return;
     }
 
     if (this.#mode === Mode.DEFAULT) {

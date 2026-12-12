@@ -72,7 +72,7 @@ const mockTasks = [
 function getRandomTask() {
   return {
     id: nanoid(),
-    ...getRandomArrayElement(mockTasks),
+    ...getRandomArrayElement(mockTasks)
   };
 }
 

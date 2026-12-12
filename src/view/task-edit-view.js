@@ -159,6 +159,12 @@ export default class TaskEditView extends AbstractStatefulView {
     this._restoreHandlers();
   }
 
+  get template() {
+    return createTaskEditTemplate(this._state);
+  }
+
+  // Перегружаем метод родителя removeElement,
+  // чтобы при удалении удалялся более не нужный календарь
   removeElement() {
     super.removeElement();
 
@@ -168,13 +174,9 @@ export default class TaskEditView extends AbstractStatefulView {
     }
   }
 
-  get template() {
-    return createTaskEditTemplate(this._state);
-  }
-
   reset(task) {
     this.updateElement(
-      TaskEditView.parseTaskToState(task)
+      TaskEditView.parseTaskToState(task),
     );
   }
 
@@ -191,6 +193,7 @@ export default class TaskEditView extends AbstractStatefulView {
       .addEventListener('change', this.#colorChangeHandler);
     this.element.querySelector('.card__delete')
       .addEventListener('click', this.#formDeleteClickHandler);
+
 
     if (this._state.isRepeating) {
       this.element.querySelector('.card__repeat-days-inner')
@@ -261,8 +264,8 @@ export default class TaskEditView extends AbstractStatefulView {
         {
           dateFormat: 'j F',
           defaultDate: this._state.dueDate,
-          onChange: this.#dueDateChangeHandler,
-        }
+          onChange: this.#dueDateChangeHandler, // На событие flatpickr передаём наш колбэк
+        },
       );
     }
   }
@@ -273,8 +276,7 @@ export default class TaskEditView extends AbstractStatefulView {
   };
 
   static parseTaskToState(task) {
-    return {
-      ...task,
+    return {...task,
       isDueDate: task.dueDate !== null,
       isRepeating: isTaskRepeating(task.repeating),
     };
