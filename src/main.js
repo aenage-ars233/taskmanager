@@ -13,7 +13,7 @@ const boardPresenter = new BoardPresenter({
   boardContainer: siteMainElement,
   tasksModel,
   filterModel,
-  onNewTaskDestroy: handleNewTaskFormClose,
+  onNewTaskDestroy: handleNewTaskFormClose
 });
 const filterPresenter = new FilterPresenter({
   filterContainer: siteMainElement,
@@ -21,7 +21,7 @@ const filterPresenter = new FilterPresenter({
   tasksModel
 });
 const newTaskButtonComponent = new NewTaskButtonView({
-  onClick: handleNewTaskButtonClick,
+  onClick: handleNewTaskButtonClick
 });
 
 function handleNewTaskFormClose() {

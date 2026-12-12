@@ -19,7 +19,6 @@ function createNoTaskTemplate(filterType) {
     </p>`
   );
 }
-
 export default class NoTaskView extends AbstractView {
   #filterType = null;
 

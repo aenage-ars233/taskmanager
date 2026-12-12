@@ -18,12 +18,12 @@ export default class NewTaskPresenter {
 
   init() {
     if (this.#taskEditComponent !== null) {
-      return null;
+      return;
     }
 
     this.#taskEditComponent = new TaskEditView({
       onFormSubmit: this.#handleFormSubmit,
-      onDeleteClick: this.#handleDeleteClick,
+      onDeleteClick: this.#handleDeleteClick
     });
 
     render(this.#taskEditComponent, this.#taskListContainer, RenderPosition.AFTERBEGIN);

@@ -37,7 +37,7 @@ export default class BoardPresenter {
     this.#newTaskPresenter = new NewTaskPresenter({
       taskListContainer: this.#taskListComponent.element,
       onDataChange: this.#handleViewAction,
-      onDestroy: onNewTaskDestroy,
+      onDestroy: onNewTaskDestroy
     });
 
     this.#tasksModel.addObserver(this.#handleModelEvent);
@@ -152,7 +152,7 @@ export default class BoardPresenter {
 
   #renderNoTasks() {
     this.#noTaskComponent = new NoTaskView({
-      filterType: this.#filterType,
+      filterType: this.#filterType
     });
 
     render(this.#noTaskComponent, this.#boardComponent.element, RenderPosition.AFTERBEGIN);
