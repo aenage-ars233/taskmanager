@@ -3,6 +3,8 @@ import ApiService from './framework/api-service.js';
 const Method = {
   GET: 'GET',
   PUT: 'PUT',
+  POST: 'POST',
+  DELETE: 'DELETE',
 };
 
 export default class TasksApiService extends ApiService {
@@ -12,16 +14,38 @@ export default class TasksApiService extends ApiService {
   }
 
   async updateTask(task) {
-    const responce = await this._load({
+    const response = await this._load({
       url: `tasks/${task.id}`,
       method: Method.PUT,
       body: JSON.stringify(this.#adaptToServer(task)),
       headers: new Headers({'Content-Type': 'application/json'}),
     });
 
-    const parsedResponce = await ApiService.parseResponse(responce);
+    const parsedResponse = await ApiService.parseResponse(response);
 
-    return parsedResponce;
+    return parsedResponse;
+  }
+
+  async addTask(task) {
+    const response = await this._load({
+      url: 'tasks',
+      method: Method.POST,
+      body: JSON.stringify(this.#adaptToServer(task)),
+      headers: new Headers({'Content-Type': 'application/json'}),
+    });
+
+    const parsedResponse = await ApiService.parseResponse(response);
+
+    return parsedResponse;
+  }
+
+  async deleteTask(task) {
+    const response = await this._load({
+      url: `tasks/${task.id}`,
+      method: Method.DELETE,
+    });
+
+    return response;
   }
 
   #adaptToServer(task) {
